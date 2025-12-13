@@ -42,5 +42,13 @@ Opérations
 ![Opération sur un compte](./captures/operations%20sur%20un%20compte.png)
 
 
+Modification du mot de passe
+![Opération sur un compte](./captures/modification%20de%20mot%20de%20passe.png)
+
+
+Confirmation de la modification du mot de passe
+![Opération sur un compte](./captures/confirmation%20modification%20du%20mot%20de%20passe.png)
+
+
 
 
