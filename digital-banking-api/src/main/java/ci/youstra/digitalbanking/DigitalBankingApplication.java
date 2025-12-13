@@ -3,6 +3,7 @@ package ci.youstra.digitalbanking;
 import ci.youstra.digitalbanking.dtos.bankAccount.BankAccountDTO;
 import ci.youstra.digitalbanking.dtos.bankAccount.CurrentBankAccountDTO;
 import ci.youstra.digitalbanking.dtos.bankAccount.SavingBankAccountDTO;
+import ci.youstra.digitalbanking.dtos.customer.CreateCustomerDTO;
 import ci.youstra.digitalbanking.dtos.customer.CustomerDTO;
 import ci.youstra.digitalbanking.exceptions.CustomerNotFoundException;
 import ci.youstra.digitalbanking.repository.CustomerRepository;
@@ -34,7 +35,7 @@ public class DigitalBankingApplication {
 
             if(nbCustomers == 0){
                 Stream.of("Hassan","Imane","Mohamed").forEach(name->{
-                    CustomerDTO customer = new CustomerDTO();
+                    CreateCustomerDTO customer = new CreateCustomerDTO();
                     customer.setName(name);
                     customer.setEmail(name+"@gmail.com");
                     customerService.saveCustomer(customer);

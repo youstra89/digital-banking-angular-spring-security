@@ -3,6 +3,7 @@ package ci.youstra.digitalbanking.service;
 import ci.youstra.digitalbanking.dtos.accountOperation.AccountHistoryDTO;
 import ci.youstra.digitalbanking.dtos.accountOperation.AccountOperationDTO;
 import ci.youstra.digitalbanking.dtos.bankAccount.BankAccountDTO;
+import ci.youstra.digitalbanking.dtos.bankAccount.CreateBankAccountDTO;
 import ci.youstra.digitalbanking.dtos.bankAccount.CurrentBankAccountDTO;
 import ci.youstra.digitalbanking.dtos.bankAccount.SavingBankAccountDTO;
 import ci.youstra.digitalbanking.entity.*;
@@ -36,6 +37,30 @@ public class BankAccountServiceImpl implements BankAccountService {
     private final AccountOperationRepository accountOperationRepository;
     private final BankAccountRepository bankAccountRepository;
     private final BankAccountMapper dtoMapper;
+
+    @Override
+    public void createBankAccount(CreateBankAccountDTO request) {
+        if(request.getType().equals("CA")){
+            saveCurrentBankAccount(request.getBalance(), request.getOverDraft(), request.getCustomerId());
+        }
+        else if (request.getType().equals("SA")){
+            saveSavingBankAccount(request.getBalance(), request.getInterestRate(), request.getCustomerId());
+        }
+    }
+
+    @Override
+    public void updateBankAccount(Long id, CreateBankAccountDTO request) {
+        BankAccount bankAccount = bankAccountRepository.findById(id)
+                .orElseThrow(()->new BankAccountNotFoundException("BankAccount not found"));
+
+        if(bankAccount instanceof SavingAccount){
+            ((SavingAccount) bankAccount).setInterestRate(request.getInterestRate());
+        } else {
+            ((CurrentAccount) bankAccount).setOverDraft(request.getOverDraft());
+        }
+        bankAccount.setBalance(request.getBalance());
+        bankAccountRepository.save(bankAccount);
+    }
 
     @Override
     public CurrentBankAccountDTO saveCurrentBankAccount(double initialBalance, double overDraft, Long customerId) throws CustomerNotFoundException {

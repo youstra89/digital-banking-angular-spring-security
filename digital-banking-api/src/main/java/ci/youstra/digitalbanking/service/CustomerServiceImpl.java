@@ -1,5 +1,6 @@
 package ci.youstra.digitalbanking.service;
 
+import ci.youstra.digitalbanking.dtos.customer.CreateCustomerDTO;
 import ci.youstra.digitalbanking.dtos.customer.CustomerDTO;
 import ci.youstra.digitalbanking.dtos.customer.SearchCustomerDTO;
 import ci.youstra.digitalbanking.entity.Customer;
@@ -31,11 +32,8 @@ public class CustomerServiceImpl implements CustomerService {
     private CustomerMapper dtoMapper;
 
     @Override
-    public CustomerDTO saveCustomer(CustomerDTO customerDTO) {
+    public CustomerDTO saveCustomer(CreateCustomerDTO customerDTO) {
         log.info("Saving new Customer");
-        if(customerDTO.getId() == 0){
-            customerDTO.setId(null);
-        }
         Customer customer = dtoMapper.toEntity(customerDTO);
         Customer savedCustomer = customerRepository.save(customer);
         return dtoMapper.toDto(savedCustomer);

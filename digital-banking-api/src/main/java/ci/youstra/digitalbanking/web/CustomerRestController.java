@@ -1,5 +1,6 @@
 package ci.youstra.digitalbanking.web;
 
+import ci.youstra.digitalbanking.dtos.customer.CreateCustomerDTO;
 import ci.youstra.digitalbanking.dtos.customer.CustomerDTO;
 import ci.youstra.digitalbanking.dtos.customer.SearchCustomerDTO;
 import ci.youstra.digitalbanking.exceptions.CustomerNotFoundException;
@@ -36,7 +37,7 @@ public class CustomerRestController {
     }
 
     @PostMapping("/customers")
-    public CustomerDTO saveCustomer(@RequestBody CustomerDTO customerDTO){
+    public CustomerDTO saveCustomer(@RequestBody CreateCustomerDTO customerDTO){
         return bankAccountService.saveCustomer(customerDTO);
     }
     @PutMapping("/customers/{customerId}")

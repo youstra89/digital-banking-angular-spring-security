@@ -3,14 +3,12 @@ package ci.youstra.digitalbanking.web;
 import ci.youstra.digitalbanking.dtos.accountOperation.AccountHistoryDTO;
 import ci.youstra.digitalbanking.dtos.accountOperation.AccountOperationDTO;
 import ci.youstra.digitalbanking.dtos.bankAccount.BankAccountDTO;
+import ci.youstra.digitalbanking.dtos.bankAccount.CreateBankAccountDTO;
 import ci.youstra.digitalbanking.exceptions.BankAccountNotFoundException;
 import ci.youstra.digitalbanking.service.BankAccountService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,6 +17,16 @@ import java.util.List;
 @AllArgsConstructor
 public class BankAccountRestAPI {
     private final BankAccountService bankAccountService;
+
+    @PostMapping("/accounts")
+    public void getBankAccount(@RequestBody CreateBankAccountDTO request) {
+        bankAccountService.createBankAccount(request);
+    }
+
+    @PutMapping("/accounts/{id}")
+    public void getBankAccount(@PathVariable Long id, @RequestBody CreateBankAccountDTO request) {
+        bankAccountService.updateBankAccount(id, request);
+    }
 
     @GetMapping("/accounts/{accountId}")
     public BankAccountDTO getBankAccount(@PathVariable Long accountId) throws BankAccountNotFoundException {
@@ -33,6 +41,7 @@ public class BankAccountRestAPI {
     public List<AccountOperationDTO> getAccountHistory(@PathVariable Long accountId){
         return bankAccountService.accountHistory(accountId);
     }
+
     @GetMapping("/accounts/{accountId}/pageOperations")
     public AccountHistoryDTO getAccountHistoryPageable(
             @PathVariable Long accountId,
